@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struvia - Consultora de Cálculo Estructural</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Estilos generales --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            background-color: #1f3c88;
+            color: white;
+            padding: 20px 0;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        nav {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        section {
+            max-width: 1000px;
+            margin: 120px auto 60px auto; /* separa de header fijo */
+            padding: 40px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #1f3c88;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #1f3c88;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #16306b;
+            transform: scale(1.05);
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #1f3c88;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: #16306b;
+        }
+
+        footer {
+            background-color: #1f3c88;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            nav a {
+                display: block;
+                margin: 8px 0;
+            }
+            section {
+                margin: 140px 15px 60px 15px;
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Struvia</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#sobre-nosotros">Sobre Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Sección Inicio -->
+    <section id="inicio" class="visible">
+        <h2>Bienvenido a Struvia</h2>
+        <img src="img/Struvia00.jpg" alt="Render de estructura" 
+     style="width:100%; border-radius:15px; margin-bottom:20px;">
+        <p>En Struvia somos especialistas en consultoría de cálculo estructural para proyectos de ingeniería civil. Nuestro objetivo es garantizar estructuras seguras y eficientes mediante análisis avanzados y soluciones personalizadas.</p>
+        <button onclick="mostrarMensaje()">Descubre más</button>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios">
+        <h2>Servicios</h2>
+        <img src="img/Struvia02.jpg" alt="Render de estructura" 
+     style="width:100%; border-radius:15px; margin-bottom:20px;">
+        <p>Ofrecemos servicios de:</p>
+        <ul>
+            <li>Cálculo de estructuras de hormigón y acero</li>
+            <li>Análisis sísmico y viento</li>
+            <li>Diseño de cimentaciones y zapatas</li>
+            <li>Optimización de estructuras existentes</li>
+        </ul>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="sobre-nosotros">
+        <h2>Sobre Nosotros</h2>
+        <img src="img/Struvia03.jpg" alt="Render de estructura" 
+     style="width:100%; border-radius:15px; margin-bottom:20px;">
+        <p>Struvia fue fundada por ingenieros civiles apasionados por la ingeniería estructural. Combinamos experiencia, tecnología avanzada y compromiso con la seguridad para ofrecer resultados confiables en cada proyecto.</p>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <img src="img/Struvia04.jpg" alt="Render de estructura" 
+     style="width:100%; border-radius:15px; margin-bottom:20px;">
+        <form onsubmit="enviarFormulario(event)">
+            <input type="text" placeholder="Tu nombre" required>
+            <input type="email" placeholder="Tu correo electrónico" required>
+            <textarea placeholder="Tu mensaje" rows="5" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2025 Struvia - Consultora de Cálculo Estructural</p>
+    </footer>
+
+    <script>
+        // Mensaje del botón
+        function mostrarMensaje() {
+            alert("¡Gracias por visitar Struvia! Contáctanos para tu proyecto.");
+        }
+
+        // Formulario de contacto
+        function enviarFormulario(event) {
+            event.preventDefault();
+            alert("¡Formulario enviado! Nos pondremos en contacto contigo pronto.");
+        }
+
+        // Animación al hacer scroll
+        const sections = document.querySelectorAll('section');
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY + window.innerHeight * 0.8;
+            sections.forEach(section => {
+                if (scrollPos > section.offsetTop) {
+                    section.classList.add('visible');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
